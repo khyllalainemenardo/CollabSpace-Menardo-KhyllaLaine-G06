@@ -35,8 +35,8 @@ def leader_dashboard(request):
 
 @role_required("MEMBER")
 def member_dashboard(request):
-    tasks = Task.objects.filter(assigned_to=request.user).exclude(status="DONE")
-    return render(request, "accounts/member_dashboard.html", {"tasks": tasks})
+    tasks = Task.objects.filter(assigned_to=request.user).exclude(status="DONE").select_related("project")
+    projects = request.user.projects.select_related("owner")
 
 
 @login_required

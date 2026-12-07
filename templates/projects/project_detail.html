@@ -18,15 +18,15 @@
 <div class="board">
   <div class="column">
     <h3>To-Do</h3>
-    {% for task in project.tasks.all %}{% if task.status == "TODO" %}{% include "projects/task_card.html" %}{% endif %}{% endfor %}
+    {% for task in tasks %}{% if task.status == "TODO" %}{% include "projects/task_card.html" %}{% endif %}{% endfor %}
   </div>
   <div class="column">
     <h3>In Progress</h3>
-    {% for task in project.tasks.all %}{% if task.status == "IN_PROGRESS" %}{% include "projects/task_card.html" %}{% endif %}{% endfor %}
+    {% for task in tasks %}{% if task.status == "IN_PROGRESS" %}{% include "projects/task_card.html" %}{% endif %}{% endfor %}
   </div>
   <div class="column">
     <h3>Done</h3>
-    {% for task in project.tasks.all %}{% if task.status == "DONE" %}{% include "projects/task_card.html" %}{% endif %}{% endfor %}
+    {% for task in tasks %}{% if task.status == "DONE" %}{% include "projects/task_card.html" %}{% endif %}{% endfor %}
   </div>
 </div>
 {% endblock %}

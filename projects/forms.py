@@ -15,6 +15,19 @@ class ProjectForm(forms.ModelForm):
         model = Project
         fields = ["name", "description", "members"]
 
+    def __init__(self, *args, owner=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.owner = owner
+
+    def clean_name(self):
+        name = self.cleaned_data["name"].strip()
+        duplicates = Project.objects.filter(owner=self.owner, name__iexact=name)
+        if self.instance.pk:
+            duplicates = duplicates.exclude(pk=self.instance.pk)
+        if duplicates.exists():
+            raise forms.ValidationError("You already have a project with this name.")
+        return name
+
 
 class TaskForm(forms.ModelForm):
     class Meta:
@@ -26,6 +39,9 @@ class TaskForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         # Only members of this project can be assigned
         self.fields["assigned_to"].queryset = project.members.all()
+
+    def clean_title(self):
+        return self.cleaned_data["title"].strip()
 
     def clean_due_date(self):
         due_date = self.cleaned_data.get("due_date")
