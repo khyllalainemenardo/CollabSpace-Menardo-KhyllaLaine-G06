@@ -1,0 +1,39 @@
+[1mdiff --git a/projects/views.py b/projects/views.py[m
+[1mindex 67c5fbd..d1457e9 100644[m
+[1m--- a/projects/views.py[m
+[1m+++ b/projects/views.py[m
+[36m@@ -4,8 +4,10 @@[m [mfrom django.shortcuts import render, redirect, get_object_or_404[m
+ from accounts.decorators import role_required[m
+ from .forms import ProjectForm, TaskForm[m
+ from .models import Project, Task[m
+[32m+[m[32mfrom django.db import transaction[m
+ [m
+[31m-[m
+[32m+[m[32mdef is_member(project, user):[m
+[32m+[m[32m    return project.members.filter(pk=user.pk).exists()[m
+ # ---------- Projects ----------[m
+ [m
+ @login_required[m
+[36m@@ -45,7 +47,12 @@[m [mdef project_update(request, pk):[m
+     project = get_object_or_404(Project, pk=pk, owner=request.user)[m
+     form = ProjectForm(request.POST or None, instance=project)[m
+     if form.is_valid():[m
+[31m-        form.save()[m
+[32m+[m[32m        with transaction.atomic():[m
+[32m+[m[32m            project = form.save()[m
+[32m+[m[32m            # Unassign tasks from anyone who was removed from the project[m
+[32m+[m[32m            project.tasks.exclude(assigned_to=None).exclude([m
+[32m+[m[32m                assigned_to__in=project.members.all()[m
+[32m+[m[32m            ).update(assigned_to=None)[m
+         messages.success(request, "Project updated.")[m
+         return redirect("projects:project_detail", pk=project.pk)[m
+     return render(request, "projects/form.html", {"form": form, "title": "Edit Project"})[m
+[36m@@ -81,7 +88,7 @@[m [mdef task_create(request, project_pk):[m
+ def task_update(request, pk):[m
+     task = get_object_or_404(Task, pk=pk)[m
+     is_owner = task.project.owner == request.user[m
+[31m-    is_assignee = task.assigned_to == request.user[m
+[32m+[m[32m    is_assignee = task.assigned_to == request.user and is_member(task.project, request.user)[m
+     if not (is_owner or is_assignee):[m
+         messages.error(request, "You can only update tasks assigned to you.")[m
+         return redirect("projects:project_list")[m
