@@ -1,5 +1,6 @@
 from pathlib import Path
 import environ
+import sys
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -52,6 +53,8 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 # Database: PostgreSQL / Supabase (from .env)
 DATABASES = {"default": env.db("DATABASE_URL")}
+if "test" in sys.argv:
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": ":memory:"}}
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
