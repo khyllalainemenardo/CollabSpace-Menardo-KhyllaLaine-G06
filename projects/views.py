@@ -4,10 +4,8 @@ from django.shortcuts import render, redirect, get_object_or_404
 from accounts.decorators import role_required
 from .forms import ProjectForm, TaskForm
 from .models import Project, Task
-from django.db import transaction
 
-def is_member(project, user):
-    return project.members.filter(pk=user.pk).exists()
+
 # ---------- Projects ----------
 
 @login_required
@@ -47,12 +45,7 @@ def project_update(request, pk):
     project = get_object_or_404(Project, pk=pk, owner=request.user)
     form = ProjectForm(request.POST or None, instance=project)
     if form.is_valid():
-        with transaction.atomic():
-            project = form.save()
-            # Unassign tasks from anyone who was removed from the project
-            project.tasks.exclude(assigned_to=None).exclude(
-                assigned_to__in=project.members.all()
-            ).update(assigned_to=None)
+        form.save()
         messages.success(request, "Project updated.")
         return redirect("projects:project_detail", pk=project.pk)
     return render(request, "projects/form.html", {"form": form, "title": "Edit Project"})
@@ -88,7 +81,7 @@ def task_create(request, project_pk):
 def task_update(request, pk):
     task = get_object_or_404(Task, pk=pk)
     is_owner = task.project.owner == request.user
-    is_assignee = task.assigned_to == request.user and is_member(task.project, request.user)
+    is_assignee = task.assigned_to == request.user
     if not (is_owner or is_assignee):
         messages.error(request, "You can only update tasks assigned to you.")
         return redirect("projects:project_list")
