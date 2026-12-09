@@ -13,13 +13,13 @@ A team project management tool built with Django and PostgreSQL (Supabase). Team
 
 These are test accounts with test passwords only.
 
-| Role        | Username  | Password          |
-|-------------|-----------|-------------------|
-| Team Leader | `leader1` | `CollabTest2026!` |
-| Member      | `member1` | `CollabTest2026!` |
-| Member      | `member2` | `CollabTest2026!` |
+| Role        | Username       | Email              | Password       |
+|-------------|----------------|--------------------|----------------|
+| Team Leader | `leader_test`  | leader@test.com    | `TestPass!234` |
+| Member      | `member_test`  | member@test.com    | `TestPass!234` |
+| Member      | `member2_test` | member2@test.com   | `TestPass!234` |
 
-`leader1` owns two sample projects ("Capstone Website" and "Research Paper"), and both members belong to them with tasks assigned. The accounts and sample data are created by `python manage.py seed_demo`, which runs on every deploy and never overwrites data that already exists.
+`leader_test` owns two sample projects ("Capstone Website" and "Research Paper"), and both members belong to them with tasks assigned. The accounts and sample data are created by `python manage.py seed_demo`, which runs on every deploy and never overwrites data that already exists.
 
 ## Local setup
 
@@ -87,7 +87,7 @@ The system runs on **Render** (web service, free plan) with a **Supabase** Postg
 - The site opens over HTTPS without logging in to Render.
 - An invalid URL such as `/does-not-exist/` shows the custom 404 page, not the Django debug page.
 - CSS and images load.
-- `leader1` can create projects and tasks. `member1` sees only their own projects and can update the status of their tasks.
+- `leader_test` can create projects and tasks. `member_test` sees only their own projects and can update the status of their tasks.
 
 ### Known limitation
 
