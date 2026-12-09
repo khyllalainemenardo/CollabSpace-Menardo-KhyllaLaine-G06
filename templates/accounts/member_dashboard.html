@@ -1,25 +1,46 @@
 {% extends "base.html" %}
+{% block title %}Dashboard | Collab Space{% endblock %}
 {% block content %}
-<h2>Member Dashboard</h2>
-<p>Welcome, {{ user.first_name|default:user.username }}!</p>
+{% now "Y-m-d" as today %}
+<section class="hero">
+  <span class="pill" style="background:rgba(255,255,255,.18);color:#fff">Member Dashboard</span>
+  <h1 style="margin-top:10px">Welcome, {{ user.first_name|default:user.username }}!</h1>
+  <p>You have <strong>{{ tasks|length }}</strong> open task{{ tasks|length|pluralize }} across <strong>{{ projects|length }}</strong> project{{ projects|length|pluralize }}.</p>
+</section>
 
-<h3>My Tasks</h3>
-<ul>
-  {% for task in tasks %}
-    <li>{{ task.title }} ({{ task.get_status_display }}) in
-        <a href="{% url 'projects:project_detail' task.project.pk %}">{{ task.project.name }}</a></li>
-  {% empty %}
-    <li>No tasks assigned to you.</li>
-  {% endfor %}
-</ul>
+<div class="section-title"><h2>My Tasks</h2><span class="count">{{ tasks|length }}</span></div>
+<div class="card" style="padding:8px 20px">
+  {% if tasks %}
+    <ul class="list">
+      {% for task in tasks %}
+        <li>
+          <span class="pill {{ task.status }}"><span class="dot"></span>{{ task.get_status_display }}</span>
+          <div class="grow">
+            <div class="title">{{ task.title }}</div>
+            <div class="small muted">in <a href="{% url 'projects:project_detail' task.project.pk %}">{{ task.project.name }}</a></div>
+          </div>
+          {% if task.due_date %}
+            {% if task.due_date|date:"Y-m-d" < today %}
+              <span class="pill overdue">Overdue · {{ task.due_date|date:"M j" }}</span>
+            {% else %}
+              <span class="small muted">Due {{ task.due_date|date:"M j, Y" }}</span>
+            {% endif %}
+          {% endif %}
+          <a class="btn btn-ghost btn-sm" href="{% url 'projects:task_update' task.pk %}">Update</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty"><span class="emoji">🎉</span>No tasks assigned to you.</div>
+  {% endif %}
+</div>
 
-<h3>Projects I'm In</h3>
-<ul>
-  {% for project in projects %}
-    <li><a href="{% url 'projects:project_detail' project.pk %}">{{ project.name }}</a>
-        (Leader: {{ project.owner.username }})</li>
-  {% empty %}
-    <li>You haven't been added to any project yet.</li>
-  {% endfor %}
-</ul>
+<div class="section-title"><h2>Projects I'm In</h2><span class="count">{{ projects|length }}</span></div>
+{% if projects %}
+  <div class="grid">
+    {% for project in projects %}{% include "partials/project_card.html" %}{% endfor %}
+  </div>
+{% else %}
+  <div class="card empty"><span class="emoji">👋</span>You haven't been added to any project yet.</div>
+{% endif %}
 {% endblock %}

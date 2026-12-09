@@ -1,13 +1,24 @@
 {% extends "base.html" %}
+{% block title %}My Profile | Collab Space{% endblock %}
+{% block container_class %}narrow{% endblock %}
 {% block content %}
-<h2>My Profile</h2>
-{% if profile_user.profile_photo %}
-  <img src="{{ profile_user.profile_photo.url }}" alt="Profile photo" width="120">
-{% endif %}
-<p><strong>Name:</strong> {{ profile_user.get_full_name }}</p>
-<p><strong>Username:</strong> {{ profile_user.username }}</p>
-<p><strong>Email:</strong> {{ profile_user.email }}</p>
-<p><strong>Contact number:</strong> {{ profile_user.contact_number|default:"-" }}</p>
-<p><strong>Role:</strong> {{ profile_user.get_role_display }}</p>
-<a href="{% url 'accounts:profile_edit' %}">Edit profile</a>
+<div class="card">
+  <div class="profile-cover"></div>
+  <div class="profile-head">
+    <span class="avatar lg">{% if profile_user.profile_photo %}<img src="{{ profile_user.profile_photo.url }}" alt="Profile photo">{% else %}{{ profile_user.first_name|first|default:profile_user.username|first }}{{ profile_user.last_name|first }}{% endif %}</span>
+    <div class="who">
+      <h1 style="font-size:1.4rem">{{ profile_user.get_full_name|default:profile_user.username }}</h1>
+      <span class="pill role">{{ profile_user.get_role_display }}</span>
+    </div>
+    <a class="btn btn-ghost btn-sm" style="margin-left:auto" href="{% url 'accounts:profile_edit' %}">Edit profile</a>
+  </div>
+  <h2 style="margin-top:26px">My Profile</h2>
+  <div class="details">
+    <div class="detail"><div class="k">Name</div><div class="v">{{ profile_user.get_full_name|default:"-" }}</div></div>
+    <div class="detail"><div class="k">Username</div><div class="v">{{ profile_user.username }}</div></div>
+    <div class="detail"><div class="k">Email</div><div class="v">{{ profile_user.email }}</div></div>
+    <div class="detail"><div class="k">Contact number</div><div class="v">{{ profile_user.contact_number|default:"-" }}</div></div>
+    <div class="detail"><div class="k">Role</div><div class="v">{{ profile_user.get_role_display }}</div></div>
+  </div>
+</div>
 {% endblock %}
