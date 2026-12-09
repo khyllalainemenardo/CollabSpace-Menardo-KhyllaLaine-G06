@@ -301,7 +301,7 @@ def srs_content(url):
             ("bullets", ["**Account features:** registration with role selection (Team Leader or Member), login, logout, role-based dashboards, and viewing and editing one's own profile (name, email, contact number, profile photo).",
                          "**Project management:** Team Leaders create, view, edit and delete their own projects and add or remove Members.",
                          "**Task board:** tasks with title, description, status, due date and assignee, shown in To-Do, In Progress and Done columns. Team Leaders manage all tasks in their projects. Members update the status of their own tasks.",
-                         "**Hardening:** server-side validation, business rules, role and ownership checks, CSRF protection, POST-only deletes with a confirmation page, database constraints, custom 404 and 500 pages, and 15 automated tests.",
+                         "**Hardening:** server-side validation, business rules, role and ownership checks, CSRF protection, POST-only deletes with a confirmation page, database constraints, custom 404 and 500 pages, and 16 automated tests.",
                          "**Deployment:** Render web service with gunicorn and WhiteNoise, Supabase PostgreSQL database, HTTPS, and environment-based settings."])],
         "Limitations of the Project": [
             ("p", "The following were planned in the original proposal but are not built in this version. They are future work:"),
@@ -358,7 +358,7 @@ def srs_content(url):
                 ["NFR-05", "Usability", "Each page has the same navigation bar, and every action ends with a clear success or error message. Forms keep the entered values when there are errors. Deletes ask for confirmation."],
                 ["NFR-06", "Performance", "List and board pages load related records with select_related to avoid extra queries. Once the server is awake, pages should load in under 2 seconds on a normal connection."],
                 ["NFR-07", "Availability", "The site stays online on Render until final grades are released. On the free plan the first request after 15 idle minutes may take up to about a minute."],
-                ["NFR-08", "Maintainability", "The code is split into two Django apps (accounts, projects). 15 automated tests cover the core feature, and all work goes through feature/fix/deploy branches and pull requests into develop, then main."],
+                ["NFR-08", "Maintainability", "The code is split into two Django apps (accounts, projects). 16 automated tests cover the core feature, and all work goes through feature/fix/deploy branches and pull requests into develop, then main."],
                 ["NFR-09", "Portability", "The site works in any modern desktop or mobile browser with nothing to install."],
                 ["NFR-10", "Deployability", "A single build script installs packages, collects static files, applies migrations and creates the test accounts. Static files are served by WhiteNoise."]], [0.7, 1.1, 4.1])],
         "System Models (Diagrams)": [("p", "The diagrams below describe the system as it is built and deployed.")],
@@ -877,7 +877,7 @@ def export_pdfs(pairs):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--url", default="https://collabspace.onrender.com", help="deployment link for the cover pages")
+    ap.add_argument("--url", default="https://collabspace-etpi.onrender.com", help="deployment link for the cover pages")
     ap.add_argument("--no-pdf", action="store_true", help="only write the .docx files")
     args = ap.parse_args()
     url = args.url.rstrip("/")

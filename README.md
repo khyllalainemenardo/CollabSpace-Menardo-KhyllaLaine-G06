@@ -4,7 +4,7 @@ A team project management tool built with Django and PostgreSQL (Supabase). Team
 
 ## Links
 
-- **Deployment:** https://collabspace.onrender.com  <!-- replace with your actual Render URL -->
+- **Deployment:** https://collabspace-etpi.onrender.com
 - **Repository:** https://github.com/khyllalainemenardo/CollabSpace-Menardo-KhyllaLaine-G06
 
 > The free Render plan puts the site to sleep after 15 minutes without visitors. The first visit after that can take about a minute to load.
@@ -43,7 +43,7 @@ These are test accounts with test passwords only.
 python manage.py test
 ```
 
-This runs the 15 automated tests in `projects/tests.py`. They cover valid input, invalid input, login required, role checks, access to other users' records, delete confirmation and the custom 404 page. Django creates a temporary test database and deletes it when the tests finish.
+This runs the 16 automated tests in `projects/tests.py`. They cover valid input, invalid input, login required, role checks, access to other users' records, delete confirmation and the custom 404 page. Django creates a temporary test database and deletes it when the tests finish.
 
 ## Deployment steps
 
