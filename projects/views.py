@@ -30,8 +30,17 @@ def project_detail(request, pk):
     if project.owner != request.user and not is_member(project, request.user):
         messages.error(request, "You are not part of that project.")
         return redirect("projects:project_list")
-    tasks = project.tasks.select_related("assigned_to")
-    return render(request, "projects/project_detail.html", {"project": project, "tasks": tasks})
+    tasks = list(project.tasks.select_related("assigned_to"))
+    # One board column per status, in board order
+    columns = [
+        {"status": status, "label": label, "tasks": [t for t in tasks if t.status == status]}
+        for status, label in Task.STATUS_CHOICES
+    ]
+    done = len(columns[-1]["tasks"])
+    progress = round(done * 100 / len(tasks)) if tasks else 0
+    return render(request, "projects/project_detail.html", {
+        "project": project, "tasks": tasks, "columns": columns, "progress": progress, "done_count": done,
+    })
 
 
 @role_required("LEADER")

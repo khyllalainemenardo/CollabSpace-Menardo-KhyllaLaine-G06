@@ -1,32 +1,55 @@
 {% extends "base.html" %}
+{% block title %}{{ project.name }} | Collab Space{% endblock %}
 {% block content %}
-<h2>{{ project.name }}</h2>
-<p>{{ project.description }}</p>
-<p><strong>Leader:</strong> {{ project.owner.username }}</p>
-<p><strong>Members:</strong>
-  {% for member in project.members.all %}{{ member.username }}{% if not forloop.last %}, {% endif %}{% empty %}None{% endfor %}
-</p>
+<div class="page-head">
+  <div>
+    <a class="small" href="{% url 'projects:project_list' %}">← All projects</a>
+    <h1 style="margin-top:6px">{{ project.name }}</h1>
+    {% if project.description %}<p>{{ project.description }}</p>{% endif %}
+  </div>
+  {% if project.owner == user %}
+    <div class="actions">
+      <a class="btn btn-primary" href="{% url 'projects:task_create' project.pk %}">+ Add Task</a>
+      <a class="btn btn-ghost" href="{% url 'projects:project_update' project.pk %}">Edit Project</a>
+      <a class="btn btn-ghost" style="color:var(--danger)" href="{% url 'projects:project_delete' project.pk %}">Delete Project</a>
+    </div>
+  {% endif %}
+</div>
 
-{% if project.owner == user %}
-  <p>
-    <a href="{% url 'projects:task_create' project.pk %}">+ Add Task</a> |
-    <a href="{% url 'projects:project_update' project.pk %}">Edit Project</a> |
-    <a href="{% url 'projects:project_delete' project.pk %}">Delete Project</a>
-  </p>
-{% endif %}
+<div class="card" style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;padding:18px 24px;margin-bottom:22px">
+  <div>
+    <div class="small muted">Leader</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+      <span class="avatar sm">{{ project.owner.first_name|first|default:project.owner.username|first }}{{ project.owner.last_name|first }}</span>
+      <strong>{{ project.owner.username }}</strong>
+    </div>
+  </div>
+  <div>
+    <div class="small muted">Members</div>
+    <div style="display:flex;align-items:center;gap:10px;margin-top:4px">
+      <span class="stack">
+        {% for member in project.members.all %}<span class="avatar sm" title="{{ member.username }}">{{ member.first_name|first|default:member.username|first }}{{ member.last_name|first }}</span>{% endfor %}
+      </span>
+      <span class="small">{% for member in project.members.all %}{{ member.username }}{% if not forloop.last %}, {% endif %}{% empty %}None{% endfor %}</span>
+    </div>
+  </div>
+  <div style="flex:1;min-width:200px">
+    <div class="meta-row"><span>Progress</span><strong>{{ done_count }} / {{ tasks|length }} done · {{ progress }}%</strong></div>
+    <div class="progress" style="margin-top:8px"><span style="width: {{ progress }}%"></span></div>
+  </div>
+</div>
 
+{% now "Y-m-d" as today %}
 <div class="board">
-  <div class="column">
-    <h3>To-Do</h3>
-    {% for task in tasks %}{% if task.status == "TODO" %}{% include "projects/task_card.html" %}{% endif %}{% endfor %}
-  </div>
-  <div class="column">
-    <h3>In Progress</h3>
-    {% for task in tasks %}{% if task.status == "IN_PROGRESS" %}{% include "projects/task_card.html" %}{% endif %}{% endfor %}
-  </div>
-  <div class="column">
-    <h3>Done</h3>
-    {% for task in tasks %}{% if task.status == "DONE" %}{% include "projects/task_card.html" %}{% endif %}{% endfor %}
-  </div>
+  {% for column in columns %}
+    <section class="column {{ column.status }}">
+      <div class="column-head"><span class="dot"></span><span class="name">{{ column.label }}</span><span class="count">{{ column.tasks|length }}</span></div>
+      {% for task in column.tasks %}
+        {% include "projects/task_card.html" %}
+      {% empty %}
+        <div class="empty">No tasks here</div>
+      {% endfor %}
+    </section>
+  {% endfor %}
 </div>
 {% endblock %}

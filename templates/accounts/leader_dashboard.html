@@ -1,16 +1,30 @@
 {% extends "base.html" %}
+{% block title %}Dashboard | Collab Space{% endblock %}
 {% block content %}
-<h2>Team Leader Dashboard</h2>
-<p>Welcome, {{ user.first_name|default:user.username }}!</p>
-<p><a href="{% url 'projects:project_create' %}">+ Create Project</a></p>
+<section class="hero">
+  <span class="pill" style="background:rgba(255,255,255,.18);color:#fff">Team Leader Dashboard</span>
+  <h1 style="margin-top:10px">Welcome, {{ user.first_name|default:user.username }}!</h1>
+  <p>Here's how your projects are moving. Add tasks, assign them to your team and track progress on each board.</p>
+  <div class="actions">
+    <a class="btn btn-light" href="{% url 'projects:project_create' %}">+ Create Project</a>
+    <a class="btn" style="color:#fff;border-color:rgba(255,255,255,.4)" href="{% url 'projects:project_list' %}">View all projects</a>
+  </div>
+</section>
 
-<h3>My Projects</h3>
-<ul>
-  {% for project in projects %}
-    <li><a href="{% url 'projects:project_detail' project.pk %}">{{ project.name }}</a>
-        ({{ project.done_tasks }} of {{ project.total_tasks }} tasks done)</li>
-  {% empty %}
-    <li>No projects yet.</li>
-  {% endfor %}
-</ul>
+<div class="section-title">
+  <h2>My Projects</h2>
+  <span class="count">{{ projects|length }}</span>
+</div>
+{% if projects %}
+  <div class="grid">
+    {% for project in projects %}{% include "partials/project_card.html" with show_progress=True %}{% endfor %}
+  </div>
+{% else %}
+  <div class="card empty">
+    <span class="emoji">🗂️</span>
+    <p><strong>No projects yet.</strong></p>
+    <p>Create your first project and add your team members to it.</p>
+    <a class="btn btn-primary" href="{% url 'projects:project_create' %}">+ Create Project</a>
+  </div>
+{% endif %}
 {% endblock %}
