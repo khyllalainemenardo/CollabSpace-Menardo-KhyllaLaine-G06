@@ -28,6 +28,15 @@ class ProjectTaskTests(TestCase):
     def login(self, user):
         self.client.login(username=user.username, password=PASSWORD)
 
+    # ---------- Dashboards ----------
+
+    def test_member_dashboard_lists_own_tasks(self):
+        self.login(self.member)
+        response = self.client.get(reverse("accounts:member_dashboard"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Design page")
+        self.assertContains(response, "Website")
+
     # ---------- Valid input ----------
 
     def test_leader_can_create_project(self):
