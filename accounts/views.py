@@ -29,7 +29,10 @@ def dashboard(request):
 
 @role_required("LEADER")
 def leader_dashboard(request):
-    projects = Project.objects.filter(owner=request.user)
+    projects = Project.objects.filter(owner=request.user).annotate(
+        total_tasks=Count("tasks"),
+        done_tasks=Count("tasks", filter=Q(tasks__status="DONE")),
+    )
     return render(request, "accounts/leader_dashboard.html", {"projects": projects})
 
 
@@ -37,6 +40,7 @@ def leader_dashboard(request):
 def member_dashboard(request):
     tasks = Task.objects.filter(assigned_to=request.user).exclude(status="DONE").select_related("project")
     projects = request.user.projects.select_related("owner")
+    return render(request, "accounts/member_dashboard.html", {"tasks": tasks, "projects": projects})
 
 
 @login_required
