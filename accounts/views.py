@@ -4,6 +4,7 @@ from django.shortcuts import render, redirect
 from projects.models import Project, Task
 from .decorators import role_required
 from .forms import RegisterForm, ProfileForm
+from django.db.models import Count, Q
 
 
 def register(request):
@@ -28,7 +29,10 @@ def dashboard(request):
 
 @role_required("LEADER")
 def leader_dashboard(request):
-    projects = Project.objects.filter(owner=request.user)
+    projects = Project.objects.filter(owner=request.user).annotate(
+        total_tasks=Count("tasks"),
+        done_tasks=Count("tasks", filter=Q(tasks__status="DONE")),
+    )
     return render(request, "accounts/leader_dashboard.html", {"projects": projects})
 
 
