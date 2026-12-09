@@ -43,7 +43,7 @@ These are test accounts with test passwords only.
 python manage.py test
 ```
 
-This runs the 14 automated tests in `projects/tests.py`. They cover valid input, invalid input, login required, role checks, access to other users' records, delete confirmation and the custom 404 page. Django creates a temporary test database and deletes it when the tests finish.
+This runs the 15 automated tests in `projects/tests.py`. They cover valid input, invalid input, login required, role checks, access to other users' records, delete confirmation and the custom 404 page. Django creates a temporary test database and deletes it when the tests finish.
 
 ## Deployment steps
 
