@@ -8,25 +8,25 @@ from django.utils import timezone
 from accounts.models import User
 from projects.models import Project, Task
 
-DEFAULT_PASSWORD = "CollabTest2026!"
+DEFAULT_PASSWORD = "TestPass!234"
 
 USERS = [
-    ("leader1", "leader1@collabspace.test", "Lea", "Santos", User.Role.LEADER),
-    ("member1", "member1@collabspace.test", "Marco", "Reyes", User.Role.MEMBER),
-    ("member2", "member2@collabspace.test", "Mia", "Cruz", User.Role.MEMBER),
+    ("leader_test", "leader@test.com", "Lea", "Santos", User.Role.LEADER),
+    ("member_test", "member@test.com", "Marco", "Reyes", User.Role.MEMBER),
+    ("member2_test", "member2@test.com", "Mia", "Cruz", User.Role.MEMBER),
 ]
 
 PROJECTS = [
     ("Capstone Website", "Landing page and documentation site for the capstone project.", [
-        ("Draft site map", "DONE", "member1", -5),
-        ("Design home page layout", "IN_PROGRESS", "member1", 3),
-        ("Write About page content", "TODO", "member2", 7),
+        ("Draft site map", "DONE", "member_test", -5),
+        ("Design home page layout", "IN_PROGRESS", "member_test", 3),
+        ("Write About page content", "TODO", "member2_test", 7),
         ("Set up contact form", "TODO", None, 10),
     ]),
     ("Research Paper", "Chapter 1 to 3 of the group research paper.", [
-        ("Collect related literature", "DONE", "member2", -3),
-        ("Write Chapter 1", "IN_PROGRESS", "member2", 5),
-        ("Prepare survey questionnaire", "TODO", "member1", 8),
+        ("Collect related literature", "DONE", "member2_test", -3),
+        ("Write Chapter 1", "IN_PROGRESS", "member2_test", 5),
+        ("Prepare survey questionnaire", "TODO", "member_test", 8),
     ]),
 ]
 
@@ -49,7 +49,7 @@ class Command(BaseCommand):
                 self.stdout.write(f"Created {role.lower()} account: {username}")
             users[username] = user
 
-        leader = users["leader1"]
+        leader = users["leader_test"]
         today = timezone.localdate()
         for name, description, tasks in PROJECTS:
             project, created = Project.objects.get_or_create(
@@ -57,7 +57,7 @@ class Command(BaseCommand):
             )
             if not created:
                 continue
-            project.members.add(users["member1"], users["member2"])
+            project.members.add(users["member_test"], users["member2_test"])
             for title, status, assignee, days in tasks:
                 Task.objects.create(
                     project=project,
