@@ -4,7 +4,6 @@ from django.shortcuts import render, redirect
 from projects.models import Project, Task
 from .decorators import role_required
 from .forms import RegisterForm, ProfileForm
-from django.db.models import Count, Q
 
 
 def register(request):
@@ -37,6 +36,7 @@ def leader_dashboard(request):
 def member_dashboard(request):
     tasks = Task.objects.filter(assigned_to=request.user).exclude(status="DONE").select_related("project")
     projects = request.user.projects.select_related("owner")
+    return render(request, "accounts/member_dashboard.html", {"tasks": tasks, "projects": projects})
 
 
 @login_required
