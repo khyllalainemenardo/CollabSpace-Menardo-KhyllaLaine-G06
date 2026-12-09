@@ -1,10 +1,21 @@
 {% extends "base.html" %}
+{% block title %}Edit Profile | Collab Space{% endblock %}
+{% block container_class %}narrow{% endblock %}
 {% block content %}
-<h2>Edit Profile</h2>
-<form method="post" enctype="multipart/form-data" novalidate>
-  {% csrf_token %}
-  {{ form.as_p }}
-  <button type="submit">Save</button>
-  <a href="{% url 'accounts:profile' %}">Cancel</a>
-</form>
+<div class="page-head">
+  <div>
+    <a class="small" href="{% url 'accounts:profile' %}">← My profile</a>
+    <h1 style="margin-top:6px">Edit Profile</h1>
+  </div>
+</div>
+<div class="card">
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a class="btn btn-ghost" href="{% url 'accounts:profile' %}">Cancel</a>
+    </div>
+  </form>
+</div>
 {% endblock %}

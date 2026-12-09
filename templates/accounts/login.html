@@ -1,19 +1,25 @@
-
 {% extends "base.html" %}
 {% block title %}Login | Collab Space{% endblock %}
-{% block content %}
-<h2>Log in</h2>
-<form method="post" novalidate>
-  {% csrf_token %}
-  {% if form.non_field_errors %}
-    <div class="alert error">{{ form.non_field_errors.0 }}</div>
-  {% endif %}
-  {{ form.username.label_tag }} {{ form.username }} {{ form.username.errors }}
-  <br><br>
-  {{ form.password.label_tag }} {{ form.password }} {{ form.password.errors }}
-  <br><br>
-  <input type="hidden" name="next" value="{{ next }}">
-  <button type="submit">Log in</button>
-</form>
-<p>No account yet? <a href="{% url 'accounts:register' %}">Register here</a></p>
+{% block layout %}
+<main class="auth">
+  {% include "partials/auth_art.html" with heading="Keep your team's work in one place." lead="Create projects, assign tasks and watch them move from To-Do to Done." %}
+  <section class="auth-form">
+    <div class="auth-box">
+      <h2>Welcome back</h2>
+      <p class="sub">Log in to see your projects and tasks.</p>
+      {% include "partials/messages.html" %}
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert error">{{ form.non_field_errors.0 }}</div>
+        {% endif %}
+        <p>{{ form.username.label_tag }} {{ form.username }} {{ form.username.errors }}</p>
+        <p>{{ form.password.label_tag }} {{ form.password }} {{ form.password.errors }}</p>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn btn-primary btn-block">Log in</button>
+      </form>
+      <p class="auth-switch">No account yet? <a href="{% url 'accounts:register' %}">Register here</a></p>
+    </div>
+  </section>
+</main>
 {% endblock %}

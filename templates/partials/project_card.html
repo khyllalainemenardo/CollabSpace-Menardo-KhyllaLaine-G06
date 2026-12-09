@@ -1,0 +1,15 @@
+<a class="card project-card" href="{% url 'projects:project_detail' project.pk %}">
+  <div class="top">
+    <span class="project-icon">{{ project.name|first }}</span>
+    <div style="min-width:0">
+      <h3>{{ project.name }}</h3>
+      <span class="small muted">Leader: {{ project.owner.username }}</span>
+    </div>
+  </div>
+  <p>{{ project.description|default:"No description yet." }}</p>
+  {% if show_progress %}
+    {% widthratio project.done_tasks project.total_tasks 100 as pct %}
+    <div class="progress"><span style="width: {{ pct|default:0 }}%"></span></div>
+    <div class="meta-row"><span>{{ project.done_tasks }} of {{ project.total_tasks }} tasks done</span><strong>{{ pct|default:0 }}%</strong></div>
+  {% endif %}
+</a>

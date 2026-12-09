@@ -28,6 +28,23 @@ class ProjectTaskTests(TestCase):
     def login(self, user):
         self.client.login(username=user.username, password=PASSWORD)
 
+    # ---------- Dashboards ----------
+
+    def test_member_dashboard_lists_own_tasks(self):
+        self.login(self.member)
+        response = self.client.get(reverse("accounts:member_dashboard"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Design page")
+        self.assertContains(response, "Website")
+
+    def test_leader_dashboard_shows_task_progress(self):
+        Task.objects.create(project=self.project, title="Write copy", status="DONE", created_by=self.leader)
+        self.login(self.leader)
+        response = self.client.get(reverse("accounts:leader_dashboard"))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.context["projects"][0].done_tasks, 1)
+        self.assertEqual(response.context["projects"][0].total_tasks, 2)
+
     # ---------- Valid input ----------
 
     def test_leader_can_create_project(self):
