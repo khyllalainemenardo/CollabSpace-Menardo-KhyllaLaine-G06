@@ -1,11 +1,21 @@
 {% extends "base.html" %}
 {% block title %}Register | Collab Space{% endblock %}
-{% block content %}
-<h2>Create an account</h2>
-<form method="post" novalidate>
-  {% csrf_token %}
-  {{ form.non_field_errors }}
-  {{ form.as_p }}
-  <button type="submit">Register</button>
-</form>
+{% block layout %}
+<main class="auth">
+  {% include "partials/auth_art.html" with heading="Start a team in a minute." lead="Register as a Team Leader to run projects, or as a Member to work on the tasks your leader assigns." %}
+  <section class="auth-form">
+    <div class="auth-box">
+      <h2>Create an account</h2>
+      <p class="sub">It's free and only takes a minute.</p>
+      {% include "partials/messages.html" %}
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<ul class="errorlist nonfield">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary btn-block">Register</button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+    </div>
+  </section>
+</main>
 {% endblock %}

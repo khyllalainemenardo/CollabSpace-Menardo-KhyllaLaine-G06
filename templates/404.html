@@ -1,7 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Page not found | Collab Space{% endblock %}
 {% block content %}
-<h2>Page not found</h2>
-<p>The page you are looking for does not exist or you do not have access to it.</p>
-<p><a href="/">Go back to your dashboard</a></p>
+<div class="card notice">
+  <div class="big-code">404</div>
+  <h1 style="font-size:1.4rem;margin-top:10px">Page not found</h1>
+  <p class="muted" style="margin-top:8px">The page you are looking for does not exist or you do not have access to it.</p>
+  <div class="actions"><a class="btn btn-primary" href="/">Go back to your dashboard</a></div>
+</div>
 {% endblock %}

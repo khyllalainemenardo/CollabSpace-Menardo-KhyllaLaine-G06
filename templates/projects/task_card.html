@@ -1,12 +1,30 @@
-<div class="card">
-  <strong>{{ task.title }}</strong>
-  {% if task.description %}<p>{{ task.description }}</p>{% endif %}
-  <small>Assigned to: {{ task.assigned_to.username|default:"Unassigned" }}</small><br>
-  <small>Due: {{ task.due_date|default:"None" }}</small><br>
+<article class="task {{ task.status }}">
+  <div class="task-title">{{ task.title }}</div>
+  {% if task.description %}<div class="task-desc">{{ task.description }}</div>{% endif %}
+  <div class="task-foot">
+    <span class="who">
+      {% if task.assigned_to %}
+        <span class="avatar sm">{{ task.assigned_to.first_name|first|default:task.assigned_to.username|first }}{{ task.assigned_to.last_name|first }}</span>
+        Assigned to: {{ task.assigned_to.username }}
+      {% else %}
+        <span class="avatar sm muted-av">?</span>
+        Assigned to: Unassigned
+      {% endif %}
+    </span>
+  </div>
+  {% if task.due_date %}
+    <div class="task-foot" style="margin-top:8px">
+      {% if task.status != "DONE" and task.due_date|date:"Y-m-d" < today %}
+        <span class="pill overdue">Overdue · Due: {{ task.due_date }}</span>
+      {% else %}
+        <span class="pill TODO">📅 Due: {{ task.due_date }}</span>
+      {% endif %}
+    </div>
+  {% endif %}
   {% if project.owner == user or task.assigned_to == user %}
-    <a href="{% url 'projects:task_update' task.pk %}">Edit</a>
+    <div class="task-actions">
+      <a href="{% url 'projects:task_update' task.pk %}">Edit</a>
+      {% if project.owner == user %}<a class="del" href="{% url 'projects:task_delete' task.pk %}">Delete</a>{% endif %}
+    </div>
   {% endif %}
-  {% if project.owner == user %}
-    | <a href="{% url 'projects:task_delete' task.pk %}">Delete</a>
-  {% endif %}
-</div>
+</article>
