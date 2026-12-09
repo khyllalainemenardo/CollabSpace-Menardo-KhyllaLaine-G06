@@ -366,7 +366,7 @@ def architecture():
           t(389, 326, "dashboards, profile views", 10.5), t(389, 342, "role_required decorator", 10.5), t(389, 358, "seed_demo command", 10.5)]
     b.append(rect(487, 258, 168, 120, fill="#fff"))
     b += [t(571, 276, "projects app", 11.5, weight="bold"), t(571, 294, "Project, Task models", 10.5), t(571, 310, "ProjectForm, TaskForm", 10.5),
-          t(571, 326, "project & task views", 10.5), t(571, 342, "15 automated tests", 10.5)]
+          t(571, 326, "project & task views", 10.5), t(571, 342, "16 automated tests", 10.5)]
     b.append(rect(305, 388, 168, 40, fill="#fff"))
     b += [t(389, 405, "Django templates", 11, weight="bold"), t(389, 420, "templates/*.html, 404/500", 10)]
     b.append(rect(487, 388, 168, 40, fill="#fff"))
